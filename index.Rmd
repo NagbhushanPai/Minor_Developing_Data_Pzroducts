@@ -1,0 +1,139 @@
+---
+title: "Interactive Map with Leaflet"
+author: "Nagbhushan Pai"
+date: "September 26, 2025"
+output: 
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# Welcome to My Interactive Map Page! 🗺️
+
+**Document Created:** `r format(Sys.Date(), "%B %d, %Y")`
+
+This webpage showcases the power of R Markdown combined with Leaflet to create interactive maps. The map below displays some interesting locations with custom markers and popups.
+
+## About This Project
+
+This interactive map demonstrates:
+- Custom markers and popups
+- Different map tile layers
+- Interactive features like zoom and pan
+- Integration of R with web technologies
+
+## Interactive Leaflet Map
+
+```{r leaflet-map, echo=TRUE}
+# Load required libraries
+library(leaflet)
+library(htmltools)
+
+# Create sample data for interesting locations
+locations <- data.frame(
+  name = c(
+    "Statue of Liberty", 
+    "Golden Gate Bridge", 
+    "Mount Rushmore", 
+    "Grand Canyon",
+    "Yellowstone National Park",
+    "Niagara Falls"
+  ),
+  lat = c(40.6892, 37.8199, 43.8791, 36.0544, 44.4280, 43.0962),
+  lng = c(-74.0445, -122.4783, -103.4591, -112.1401, -110.5885, -79.0377),
+  description = c(
+    "A symbol of freedom and democracy in New York Harbor",
+    "An iconic suspension bridge in San Francisco, California",
+    "Massive sculpture carved into granite in South Dakota",
+    "A steep-sided canyon carved by the Colorado River in Arizona",
+    "The first national park in the world, located in Wyoming",
+    "A group of three waterfalls at the border of Ontario and New York"
+  ),
+  type = c("Monument", "Bridge", "Monument", "Natural Wonder", "National Park", "Natural Wonder")
+)
+
+# Create custom icons
+getColor <- function(type) {
+  sapply(type, function(x) {
+    if(x == "Monument") {
+      "red"
+    } else if(x == "Bridge") {
+      "orange"  
+    } else if(x == "Natural Wonder") {
+      "green"
+    } else {
+      "blue"
+    }
+  })
+}
+
+# Create the leaflet map
+leaflet(locations) %>%
+  addTiles() %>%
+  addProviderTiles(providers$CartoDB.Positron, group = "CartoDB") %>%
+  addProviderTiles(providers$Esri.WorldImagery, group = "Satellite") %>%
+  addProviderTiles(providers$OpenStreetMap, group = "OpenStreetMap") %>%
+  addCircleMarkers(
+    ~lng, ~lat,
+    popup = ~paste("<b>", name, "</b><br/>", 
+                   "<i>Type:</i> ", type, "<br/>",
+                   description),
+    label = ~name,
+    radius = 8,
+    color = ~getColor(type),
+    stroke = FALSE,
+    fillOpacity = 0.8,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "13px",
+      direction = "auto"
+    )
+  ) %>%
+  addLayersControl(
+    baseGroups = c("OpenStreetMap", "CartoDB", "Satellite"),
+    options = layersControlOptions(collapsed = FALSE)
+  ) %>%
+  setView(lng = -98.5795, lat = 39.8283, zoom = 4) %>%
+  addMiniMap(
+    tiles = providers$CartoDB.Positron,
+    toggleDisplay = TRUE
+  )
+```
+
+## Map Features
+
+The interactive map above includes:
+
+- **Multiple Base Layers**: Switch between OpenStreetMap, CartoDB, and Satellite imagery
+- **Custom Markers**: Color-coded by location type (Monuments, Natural Wonders, etc.)
+- **Interactive Popups**: Click on any marker to see detailed information
+- **Mini Map**: A small overview map in the corner for better navigation
+- **Responsive Design**: Works on desktop and mobile devices
+
+### Legend
+- 🔴 **Red Markers**: Historical Monuments
+- 🟠 **Orange Markers**: Architectural Structures  
+- 🟢 **Green Markers**: Natural Wonders
+- 🔵 **Blue Markers**: National Parks
+
+## Technical Implementation
+
+This webpage was created using:
+- **R Markdown** for document structure and formatting
+- **Leaflet for R** for interactive mapping
+- **HTML/CSS** for styling and layout
+- **GitHub Pages** for hosting
+
+## About the Creator
+
+Created by Nagbhushan Pai as a demonstration of combining R programming with web technologies to create engaging, interactive content.
+
+---
+
+*Last updated: `r format(Sys.time(), "%B %d, %Y at %I:%M %p")`*

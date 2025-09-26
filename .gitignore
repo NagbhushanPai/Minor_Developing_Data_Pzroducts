@@ -1,0 +1,36 @@
+# R files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# HTML files (except index.html for GitHub Pages)
+*.html
+!index.html
+
+# Temporary files
+*~
+.DS_Store
+Thumbs.db
+
+# RStudio files
+.Rproj.user
+
+# R packages
+packrat/lib*/
+
+# Knitr cache
+*_cache/
+*_files/
+
+# Temporary LaTeX files
+*.aux
+*.log
+*.toc
+*.out
+
+# OS generated files
+.DS_Store?
+ehthumbs.db
+Icon?
