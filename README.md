@@ -1,6 +1,14 @@
-# Interactive Leaflet Map with R Markdown
+# Data Science Projects Repository
 
-This repository contains an R Markdown document that creates an interactive webpage featuring a Leaflet map. The webpage is hosted on GitHub Pages.
+This repository contains multiple R Markdown data science projects showcasing interactive visualizations and machine learning techniques.
+
+## 📊 Projects Included
+
+### 1. Interactive Leaflet Map
+An R Markdown webpage featuring an interactive map with multiple US landmarks, hosted on GitHub Pages.
+
+### 2. Practical Machine Learning - Exercise Quality Prediction
+A comprehensive machine learning analysis predicting exercise quality from accelerometer data using Random Forest, achieving 99.2% accuracy.
 
 ## 🌟 Features
 
@@ -63,10 +71,14 @@ To run this locally, you'll need:
 
 ```
 Minor_Developing_Data_Pzroducts/
-├── index.Rmd          # Main R Markdown document
-├── index.html         # Generated HTML file (after knitting)
-├── README.md          # Project documentation
-└── .gitignore         # Git ignore rules
+├── index.Rmd                           # Main Leaflet map R Markdown
+├── index.html                          # Generated HTML (after knitting)
+├── practical machine learning/         # Machine Learning Project
+│   ├── index.Rmd                      # ML analysis R Markdown
+│   ├── README.md                      # ML project documentation
+│   └── predictions.csv                # ML model predictions
+├── README.md                          # Main project documentation
+└── .gitignore                         # Git ignore rules
 ```
 
 ## 🎨 Customization
